@@ -1,0 +1,108 @@
+@import "./tokens.css";
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;
+}
+.app{ min-height:100%; display:flex; flex-direction:column; }
+.app-main{ flex:1; padding:12px 16px calc(96px + env(safe-area-inset-bottom)); }
+
+header.app-logo{
+  text-align:center; padding:18px 0 6px; font-size:var(--fs-hero); font-weight:800;
+  color:#8bd6b4;
+}
+header.app-logo .o1, header.app-logo .o2{ color:#3c83f6 }
+
+.section{
+  background:var(--panel); border:1px solid #1b2436; border-radius:16px;
+  padding:16px; box-shadow: var(--shadow);
+}
+h1{ font-size: var(--fs-h1); margin:12px 0 8px }
+p { font-size: var(--fs-body); color: var(--muted); margin:0 }
+
+.bottom-nav{
+  position:fixed; left:0; right:0; bottom:0;
+  display:flex; gap:12px; padding:12px;
+  background:rgba(7,12,22,.75); backdrop-filter:blur(8px);
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+/* Botão com caixinha arredondada (como no seu desenho) */
+.bottom-nav .nav-btn{
+  flex:1; min-height:56px; border-radius:16px;
+  border:1px solid #212a3c; background:#0c1324; color:#dbe2ee;
+  display:grid; place-items:center;
+  transition: outline-color .15s, background .15s;
+}
+.bottom-nav .nav-btn[aria-selected="true"]{
+  outline:2px solid #2a62ff; outline-offset:0; background:#0f1b34;
+}
+
+/* Ícone como imagem: deixa inativo em cinza e ativo colorido */
+.nav-icon{
+  width:28px; height:28px; display:block;
+  filter: grayscale(100%) opacity(.85);
+  transition: filter .2s, transform .2s;
+}
+.bottom-nav .nav-btn[aria-selected="true"] .nav-icon{
+  filter: none;
+  transform: translateY(-1px);
+}
+
+/* Cabeçalho com logo central */
+.app-header{
+  display:flex; justify-content:center; align-items:center;
+  padding: 16px 0 6px;
+}
+
+/* Botão do logo */
+.logo-btn{
+  appearance:none; -webkit-appearance:none;
+  border:none; background:transparent; padding:0;
+  line-height:0; cursor:pointer; border-radius:12px;
+}
+.logo-btn img{
+  display:block;
+  width: 132px;      /* ajuste o tamanho que quiser */
+  height: auto;
+}
+.logo-btn:focus-visible{
+  outline:2px solid #2a62ff; outline-offset:4px;
+}
+/* Quando nenhuma aba está ativa (ex.: na Biblioteca), não mostrar contorno */
+.bottom-nav .nav-btn[aria-selected="true"] { outline: 2px solid #2a62ff; }
+.app-main:has(section[aria-label="Biblioteca"]) + .bottom-nav .nav-btn[aria-selected="true"] {
+  outline: none;
+}
+.center-cta{
+  display:grid; place-items:center;
+  margin: 20px 0 6px;
+}
+
+.primary-btn{
+  appearance:none; -webkit-appearance:none;
+  border:1px solid #1f2a44;
+  background:#0f1b34;
+  color:#e5e7eb;
+  padding:14px 18px;
+  border-radius:14px;
+  font-size: var(--fs-h2);
+  display:inline-flex; align-items:center; gap:10px;
+  min-height:52px;
+  cursor:pointer;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.primary-btn:hover{ transform: translateY(-1px); }
+.primary-btn:focus-visible{ outline:2px solid #2a62ff; outline-offset:2px; }
+
+.primary-btn.with-icon img{
+  width:22px; height:22px; display:block;
+  filter: none;  /* mantém colorido */
+}
+/* Quando estiver na Biblioteca, reduz o padding inferior */
+.app[data-tab="library"] .app-main{
+  padding-bottom: 16px; /* em vez do calc(96px + safe-area) */
+}
